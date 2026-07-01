@@ -29,3 +29,6 @@ REMINDER_DAYS = "3"
 # wrangler secret put QQ_SMTP_USER    (QQ邮箱地址，如 xxx@qq.com)
 # wrangler secret put QQ_SMTP_PASS    (QQ邮箱授权码，非登录密码)
 # wrangler secret put REMINDER_TO_EMAIL (收件人邮箱地址)
+#
+# 或者使用 GitHub Actions 一键部署（见 .github/workflows/deploy.yml），
+# 在 GitHub Secrets 中配置以上变量即可。

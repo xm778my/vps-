@@ -38,7 +38,63 @@
 └── README.md
 ```
 
-## 部署步骤
+## 一键部署（推荐）
+
+### 方式一：GitHub Actions 自动部署
+
+推送代码到 `main` 分支即自动部署到 Cloudflare。
+
+#### 前置准备
+
+1. **Cloudflare API Token**
+   - 登录 Cloudflare Dashboard
+   - 进入 My Profile → API Tokens → Create Token
+   - 选择「Edit Cloudflare Workers」模板
+   - 权限勾选：Account - Workers Scripts - Edit，Zone - Workers Routes - Edit
+   - 生成并复制 Token
+
+2. **Cloudflare Account ID**
+   - 在 Cloudflare Dashboard 首页右侧找到 Account ID
+   - 或进入 Workers & Pages 页面，右侧有 Account ID
+
+3. **创建 D1 数据库（仅首次）**
+   - 在 Cloudflare Dashboard → D1 SQL Database → Create database
+   - 名称填 `vps-reminder-db`
+   - 创建后复制 Database ID
+
+4. **初始化数据库表（仅首次）**
+   - 在 D1 数据库页面 → Console
+   - 粘贴 `schema.sql` 中的 SQL 语句并执行
+   - 或用 wrangler 命令：
+     ```bash
+     npx wrangler d1 execute vps-reminder-db --remote --file=./schema.sql
+     ```
+
+#### 配置 GitHub Secrets
+
+在 GitHub 仓库进入 **Settings → Secrets and variables → Actions → New repository secret**，添加以下 Secret：
+
+| Secret 名称 | 说明 | 示例 |
+|-------------|------|------|
+| `CLOUDFLARE_API_TOKEN` | Cloudflare API Token | `xxxxxxxxxxxxxxxx` |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare 账户 ID | `xxxxxxxxxxxxxxxx` |
+| `D1_DATABASE_ID` | D1 数据库 ID | `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` |
+| `QQ_SMTP_USER` | QQ邮箱地址（发件人） | `your_qq@qq.com` |
+| `QQ_SMTP_PASS` | QQ邮箱授权码 | `xxxxxxxxxxxxxxxx` |
+| `REMINDER_TO_EMAIL` | 收件人邮箱 | `recipient@example.com` |
+
+> **QQ邮箱授权码获取**：登录QQ邮箱 → 设置 → 账户 → 开启IMAP/SMTP服务 → 获取授权码
+
+#### 触发部署
+
+- **自动部署**：推送代码到 `main` 分支自动触发
+- **手动部署**：GitHub 仓库 → Actions → Deploy to Cloudflare → Run workflow → 选择 main → Run
+
+部署成功后，Worker 访问地址会在 Actions 日志中显示。
+
+---
+
+## 手动部署步骤
 
 ### 1. 安装 Cloudflare Wrangler CLI
 
