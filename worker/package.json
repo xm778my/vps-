@@ -1,0 +1,19 @@
+{
+  "name": "vps-reminder-worker",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create vps-reminder-db",
+    "db:init": "wrangler d1 execute vps-reminder-db --file=../schema.sql",
+    "db:init:remote": "wrangler d1 execute vps-reminder-db --remote --file=../schema.sql"
+  },
+  "dependencies": {
+    "hono": "^4.6.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240901.0",
+    "typescript": "^5.5.0",
+    "wrangler": "^3.78.0"
+  }
+}

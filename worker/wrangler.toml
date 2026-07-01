@@ -1,0 +1,31 @@
+name = "vps-reminder"
+main = "src/index.ts"
+compatibility_date = "2024-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+# 静态资源（前端构建产物）
+[assets]
+directory = "../frontend/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# D1数据库
+[[d1_databases]]
+binding = "DB"
+database_name = "vps-reminder-db"
+database_id = "在此填入你的D1数据库ID"
+
+# 定时任务：每天北京时间9点执行（UTC 1:00）
+[triggers]
+crons = ["0 1 * * *"]
+
+# 环境变量（非敏感）
+[vars]
+QQ_SMTP_HOST = "smtp.qq.com"
+QQ_SMTP_PORT = "465"
+REMINDER_DAYS = "3"
+
+# 敏感变量请使用 wrangler secret put 设置：
+# wrangler secret put QQ_SMTP_USER    (QQ邮箱地址，如 xxx@qq.com)
+# wrangler secret put QQ_SMTP_PASS    (QQ邮箱授权码，非登录密码)
+# wrangler secret put REMINDER_TO_EMAIL (收件人邮箱地址)

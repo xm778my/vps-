@@ -1,0 +1,4 @@
+/*  SPA fallback for Cloudflare Pages  */
+/*  Place this file in the output directory as _redirects  */
+/*    /index.html   200
+*/
